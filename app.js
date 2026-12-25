@@ -3,209 +3,13 @@ const STORAGE_KEY = 'fm_players_v3';
 const STORAGE_FORMATION = 'fm_formation_v3';
 const STORAGE_SQUAD_NAME = 'fm_squad_name';
 
-// 15 Most Popular Formations (ranked by global usage)
-const formations = {
-  "442": { name: "4-4-2", slots: [
-    {id: 1, x: 50, y: 90, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 15, y: 48, role: "LM"},
-    {id: 7, x: 38, y: 50, role: "CM"},
-    {id: 8, x: 62, y: 50, role: "CM"},
-    {id: 9, x: 85, y: 48, role: "RM"},
-    {id: 10, x: 38, y: 18, role: "CF"},
-    {id: 11, x: 62, y: 18, role: "CF"}
-  ]},
-  "433": { name: "4-3-3", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 30, y: 48, role: "CM"},
-    {id: 7, x: 50, y: 52, role: "DM"},
-    {id: 8, x: 70, y: 48, role: "CM"},
-    {id: 9, x: 18, y: 22, role: "LW"},
-    {id: 10, x: 50, y: 16, role: "CF"},
-    {id: 11, x: 82, y: 22, role: "RW"}
-  ]},
-  "4231": { name: "4-2-3-1", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 35, y: 58, role: "DM"},
-    {id: 7, x: 65, y: 58, role: "DM"},
-    {id: 8, x: 18, y: 38, role: "LW"},
-    {id: 9, x: 50, y: 42, role: "AM"},
-    {id: 10, x: 82, y: 38, role: "RW"},
-    {id: 11, x: 50, y: 16, role: "CF"}
-  ]},
-  "352": { name: "3-5-2", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 25, y: 74, role: "CB"},
-    {id: 3, x: 50, y: 76, role: "CB"},
-    {id: 4, x: 75, y: 74, role: "CB"},
-    {id: 5, x: 12, y: 54, role: "LM"},
-    {id: 6, x: 35, y: 56, role: "CM"},
-    {id: 7, x: 50, y: 50, role: "AM"},
-    {id: 8, x: 65, y: 56, role: "CM"},
-    {id: 9, x: 88, y: 54, role: "RM"},
-    {id: 10, x: 38, y: 18, role: "CF"},
-    {id: 11, x: 62, y: 18, role: "CF"}
-  ]},
-  "451": { name: "4-5-1", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 12, y: 44, role: "LW"},
-    {id: 7, x: 31, y: 48, role: "CM"},
-    {id: 8, x: 50, y: 52, role: "DM"},
-    {id: 9, x: 69, y: 48, role: "CM"},
-    {id: 10, x: 88, y: 44, role: "RW"},
-    {id: 11, x: 50, y: 18, role: "CF"}
-  ]},
-  "343": { name: "3-4-3", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 25, y: 74, role: "CB"},
-    {id: 3, x: 50, y: 76, role: "CB"},
-    {id: 4, x: 75, y: 74, role: "CB"},
-    {id: 5, x: 18, y: 48, role: "LM"},
-    {id: 6, x: 40, y: 50, role: "CM"},
-    {id: 7, x: 60, y: 50, role: "CM"},
-    {id: 8, x: 82, y: 48, role: "RM"},
-    {id: 9, x: 18, y: 22, role: "LW"},
-    {id: 10, x: 50, y: 16, role: "CF"},
-    {id: 11, x: 82, y: 22, role: "RW"}
-  ]},
-  "541": { name: "5-4-1", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 8, y: 70, role: "LWB"},
-    {id: 3, x: 28, y: 74, role: "CB"},
-    {id: 4, x: 50, y: 76, role: "CB"},
-    {id: 5, x: 72, y: 74, role: "CB"},
-    {id: 6, x: 92, y: 70, role: "RWB"},
-    {id: 7, x: 18, y: 50, role: "LM"},
-    {id: 8, x: 40, y: 52, role: "CM"},
-    {id: 9, x: 60, y: 52, role: "CM"},
-    {id: 10, x: 82, y: 50, role: "RM"},
-    {id: 11, x: 50, y: 18, role: "CF"}
-  ]},
-  "4141": { name: "4-1-4-1", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 50, y: 58, role: "DM"},
-    {id: 7, x: 12, y: 44, role: "LM"},
-    {id: 8, x: 37, y: 48, role: "CM"},
-    {id: 9, x: 63, y: 48, role: "CM"},
-    {id: 10, x: 88, y: 44, role: "RM"},
-    {id: 11, x: 50, y: 18, role: "CF"}
-  ]},
-  "442d": { name: "4-4-2 Diamond", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 50, y: 58, role: "DM"},
-    {id: 7, x: 22, y: 48, role: "LM"},
-    {id: 8, x: 50, y: 42, role: "AM"},
-    {id: 9, x: 78, y: 48, role: "RM"},
-    {id: 10, x: 38, y: 18, role: "CF"},
-    {id: 11, x: 62, y: 18, role: "CF"}
-  ]},
-  "532": { name: "5-3-2", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 8, y: 70, role: "LWB"},
-    {id: 3, x: 28, y: 74, role: "CB"},
-    {id: 4, x: 50, y: 76, role: "CB"},
-    {id: 5, x: 72, y: 74, role: "CB"},
-    {id: 6, x: 92, y: 70, role: "RWB"},
-    {id: 7, x: 28, y: 48, role: "CM"},
-    {id: 8, x: 50, y: 52, role: "DM"},
-    {id: 9, x: 72, y: 48, role: "CM"},
-    {id: 10, x: 38, y: 18, role: "CF"},
-    {id: 11, x: 62, y: 18, role: "CF"}
-  ]},
-  "4312": { name: "4-3-1-2", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 28, y: 56, role: "CM"},
-    {id: 7, x: 50, y: 60, role: "DM"},
-    {id: 8, x: 72, y: 56, role: "CM"},
-    {id: 9, x: 50, y: 40, role: "AM"},
-    {id: 10, x: 38, y: 16, role: "CF"},
-    {id: 11, x: 62, y: 16, role: "CF"}
-  ]},
-  "4222": { name: "4-2-2-2", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 35, y: 58, role: "DM"},
-    {id: 7, x: 65, y: 58, role: "DM"},
-    {id: 8, x: 25, y: 40, role: "AM"},
-    {id: 9, x: 75, y: 40, role: "AM"},
-    {id: 10, x: 38, y: 16, role: "CF"},
-    {id: 11, x: 62, y: 16, role: "CF"}
-  ]},
-  "352a": { name: "3-5-2 Attacking", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 25, y: 74, role: "CB"},
-    {id: 3, x: 50, y: 76, role: "CB"},
-    {id: 4, x: 75, y: 74, role: "CB"},
-    {id: 5, x: 12, y: 46, role: "LWB"},
-    {id: 6, x: 35, y: 52, role: "CM"},
-    {id: 7, x: 50, y: 44, role: "DM"},
-    {id: 8, x: 65, y: 52, role: "CM"},
-    {id: 9, x: 88, y: 46, role: "RWB"},
-    {id: 10, x: 38, y: 18, role: "CF"},
-    {id: 11, x: 62, y: 18, role: "CF"}
-  ]},
-"433f": { name: "4-3-3 False 9", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 28, y: 48, role: "CM"},
-    {id: 7, x: 50, y: 52, role: "DM"},
-    {id: 8, x: 72, y: 48, role: "CM"},
-    {id: 9, x: 18, y: 22, role: "LW"},
-    {id: 10, x: 50, y: 16, role: "CF"},
-    {id: 11, x: 82, y: 22, role: "RW"}
-  ]},
-  "4411": { name: "4-4-1-1", slots: [
-    {id: 1, x: 50, y: 88, role: "GK"},
-    {id: 2, x: 15, y: 72, role: "LB"},
-    {id: 3, x: 38, y: 74, role: "CB"},
-    {id: 4, x: 62, y: 74, role: "CB"},
-    {id: 5, x: 85, y: 72, role: "RB"},
-    {id: 6, x: 12, y: 52, role: "LM"},
-    {id: 7, x: 37, y: 54, role: "CM"},
-    {id: 8, x: 63, y: 54, role: "CM"},
-    {id: 9, x: 88, y: 52, role: "RM"},
-    {id: 10, x: 50, y: 32, role: "CF"},
-    {id: 11, x: 50, y: 16, role: "CF"}
-  ]}
-};
-
+const formations = window.FORMATIONS;
 
 let currentFormation = localStorage.getItem(STORAGE_FORMATION) || "433";
 let selectedIds = [];
 let editingPlayerId = null;
+let activeDrag = null;
+let suppressNextClick = false;
 
 const defaultSquad = [
   {id: 1, name: "Sylvester", role: "GK"},
@@ -437,6 +241,71 @@ function deletePlayer(id) {
   render();
 }
 
+function startPlayerDrag(event) {
+  if (event.button !== 0 || !(event.target instanceof Element)) return;
+
+  const source = event.target.closest('.player, .sub[data-player-id]');
+  if (!source) return;
+
+  activeDrag = {
+    playerId: Number(source.dataset.playerId),
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    source,
+    ghost: null,
+    target: null,
+    dragging: false
+  };
+  source.setPointerCapture(event.pointerId);
+}
+
+function movePlayerDrag(event) {
+  if (!activeDrag || event.pointerId !== activeDrag.pointerId) return;
+
+  if (!activeDrag.dragging) {
+    const distance = Math.hypot(event.clientX - activeDrag.startX, event.clientY - activeDrag.startY);
+    if (distance < 8) return;
+
+    activeDrag.dragging = true;
+    activeDrag.source.classList.add('dragging');
+    activeDrag.ghost = activeDrag.source.cloneNode(true);
+    activeDrag.ghost.classList.add('drag-ghost');
+    activeDrag.ghost.classList.remove('dragging', 'selected');
+    activeDrag.ghost.removeAttribute('data-player-id');
+    document.body.appendChild(activeDrag.ghost);
+  }
+
+  activeDrag.ghost.style.left = `${event.clientX}px`;
+  activeDrag.ghost.style.top = `${event.clientY}px`;
+
+  const element = document.elementFromPoint(event.clientX, event.clientY);
+  const target = element instanceof Element ? element.closest('.player[data-player-id], .sub[data-player-id]') : null;
+  if (activeDrag.target !== target) {
+    activeDrag.target?.classList.remove('drop-target');
+    activeDrag.target = target;
+    activeDrag.target?.classList.add('drop-target');
+  }
+}
+
+function finishPlayerDrag(event, cancelled = false) {
+  if (!activeDrag || event.pointerId !== activeDrag.pointerId) return;
+
+  const drag = activeDrag;
+  activeDrag = null;
+  drag.source.classList.remove('dragging');
+  drag.target?.classList.remove('drop-target');
+  drag.ghost?.remove();
+
+  if (drag.dragging) {
+    suppressNextClick = true;
+    setTimeout(() => { suppressNextClick = false; }, 0);
+    if (!cancelled && drag.target && drag.target !== drag.source) {
+      swapPlayers(drag.playerId, Number(drag.target.dataset.playerId));
+    }
+  }
+}
+
 // Rendering
 function render() {
   renderPitch();
@@ -457,6 +326,7 @@ function renderPitch() {
     
     const div = document.createElement('div');
     div.className = 'player';
+    div.dataset.playerId = player.id;
     if (selectedIds.includes(player.id)) div.classList.add('selected');
     
     div.innerHTML = `
@@ -467,7 +337,10 @@ function renderPitch() {
     div.style.left = `${slot.x}%`;
     div.style.top = `${slot.y}%`;
     
-    div.onclick = () => selectPlayer(player.id);
+    div.onclick = () => {
+      if (suppressNextClick) return;
+      selectPlayer(player.id);
+    };
     pitch.appendChild(div);
   });
 }
@@ -485,6 +358,7 @@ function renderSubs() {
   subs.forEach(player => {
     const div = document.createElement('div');
     div.className = 'sub';
+    div.dataset.playerId = player.id;
     if (selectedIds.includes(player.id)) div.classList.add('selected');
     
     div.innerHTML = `
@@ -492,7 +366,10 @@ function renderSubs() {
       <div class="role">${player.role}</div>
     `;
     
-    div.onclick = () => selectPlayer(player.id);
+    div.onclick = () => {
+      if (suppressNextClick) return;
+      selectPlayer(player.id);
+    };
     container.appendChild(div);
   });
 }
@@ -542,7 +419,7 @@ function renderPanel() {
   details.innerHTML = `
     <div class="empty-state">
       <div class="hint-large">Select a player</div>
-      <div class="hint-small">Click two to swap positions</div>
+      <div class="hint-small">Drag to swap, or click two players</div>
     </div>
   `;
   swapSection.classList.add('hidden');
@@ -570,6 +447,11 @@ document.getElementById('modal').addEventListener('click', function(e) {
 document.getElementById('input-name').addEventListener('keydown', function(e) {
   if (e.key === 'Enter') savePlayer();
 });
+
+document.addEventListener('pointerdown', startPlayerDrag);
+document.addEventListener('pointermove', movePlayerDrag);
+document.addEventListener('pointerup', event => finishPlayerDrag(event));
+document.addEventListener('pointercancel', event => finishPlayerDrag(event, true));
 
 // Init
 loadSquadName();
